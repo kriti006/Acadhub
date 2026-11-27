@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" width="1100" height="420" role="img" aria-label="AcadHub Layered System Architecture">
+  <rect width="1100" height="420" fill="#FAFAFA" rx="6"/>
+  <rect x="0.75" y="0.75" width="1098.5" height="418.5" fill="none" stroke="#D1D5DB" stroke-width="1.5" rx="6"/>
+
+  <text x="36" y="36" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="2" fill="#4B5563">SYSTEM ARCHITECTURE — LAYERED REQUEST &amp; DATA TOPOLOGY</text>
+  <line x1="36" y1="50" x2="1064" y2="50" stroke="#E5E7EB" stroke-width="1"/>
+
+  <!-- Layer 1: Presentation -->
+  <rect x="36" y="70" width="1028" height="72" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="56" y="96" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#0D9488">LAYER 01 · CLIENT INTERFACE</text>
+  <text x="56" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0A0B0D">Static Web SPA: index.html · login.html · student.html · faculty.html · admin.html</text>
+  <text x="1044" y="122" text-anchor="end" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" fill="#4B5563">ui.js · app.js · style.css</text>
+
+  <!-- Vertical Flow Arrows 1->2 -->
+  <line x1="220" y1="142" x2="220" y2="168" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="215,166 220,174 225,166" fill="#0D9488"/>
+  <line x1="550" y1="142" x2="550" y2="168" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="545,166 550,174 555,166" fill="#0D9488"/>
+  <line x1="880" y1="142" x2="880" y2="168" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="875,166 880,174 885,166" fill="#0D9488"/>
+
+  <!-- Layer 2: Embedded Tomcat + Spring MVC Controllers + Session RBAC -->
+  <rect x="36" y="175" width="1028" height="92" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="56" y="200" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#0D9488">LAYER 02 · SPRING BOOT 3.5.6 REST &amp; SESSION AUTHORIZATION (PORT 8086)</text>
+
+  <rect x="56" y="212" width="186" height="40" rx="3" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="149" y="230" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#0A0B0D">AuthController</text>
+  <text x="149" y="244" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#4B5563">HttpSession Login/Me</text>
+
+  <rect x="256" y="212" width="186" height="40" rx="3" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="349" y="230" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#0A0B0D">StudentController</text>
+  <text x="349" y="244" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#4B5563">Enrolled Scope + Upload</text>
+
+  <rect x="456" y="212" width="186" height="40" rx="3" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="549" y="230" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#0A0B0D">FacultyController</text>
+  <text x="549" y="244" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#4B5563">teaches() + Marks + Att.</text>
+
+  <rect x="656" y="212" width="186" height="40" rx="3" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="749" y="230" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#0A0B0D">AdminController</text>
+  <text x="749" y="244" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#4B5563">Users, Matrix, Transcripts</text>
+
+  <rect x="856" y="212" width="188" height="40" rx="3" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="950" y="230" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#0A0B0D">FileController</text>
+  <text x="950" y="244" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#4B5563">Role-Gated Downloads</text>
+
+  <!-- Vertical Flow Arrows 2->3 -->
+  <line x1="350" y1="267" x2="350" y2="293" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="345,291 350,299 355,291" fill="#0D9488"/>
+  <line x1="900" y1="267" x2="900" y2="293" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="895,291 900,299 905,291" fill="#0D9488"/>
+
+  <!-- Layer 3: Data Access & Services -->
+  <rect x="36" y="300" width="660" height="90" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="56" y="324" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#4B5563">LAYER 03 · JDBC DATA ACCESS &amp; DATABASE ENGINE</text>
+  <text x="56" y="348" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#0A0B0D">Rows.java · DBConnection.java · UserDAO · StudentDAO · ReportDAO</text>
+  <text x="56" y="370" font-family="-apple-system, sans-serif" font-size="12" fill="#4B5563">MySQL 8.0 (acadhub_java) · Triggers (trg_sp_before_insert/update) · Views (at_risk_students) · Audit Log</text>
+
+  <rect x="716" y="300" width="348" height="90" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="736" y="324" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#4B5563">LAYER 03 · FILESYSTEM STORAGE</text>
+  <text x="736" y="348" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#0D9488">FileStorageService.java</text>
+  <text x="736" y="370" font-family="-apple-system, sans-serif" font-size="12" fill="#4B5563">Path-safe disk I/O · uploads/materials &amp; submissions</text>
+</svg>
