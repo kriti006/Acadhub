@@ -1,68 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" role="img" aria-label="Assignment Lifecycle and Grading Data Flow">
-  <rect width="1100" height="300" fill="#FAFAFA" rx="6"/>
-  <rect x="0.75" y="0.75" width="1098.5" height="298.5" fill="none" stroke="#D1D5DB" stroke-width="1.5" rx="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 185" role="img" aria-label="5-stage Assignment and File Submission Pipeline">
+  <defs>
+    <marker id="jn-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#0D9488"/>
+    </marker>
+    <style>
+      .flow { stroke-dasharray: 4 5; animation: mv 1.2s linear infinite; }
+      @keyframes mv { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -18; } }
+    </style>
+  </defs>
 
-  <text x="36" y="36" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="2" fill="#4B5563">END-TO-END WORKFLOW — ASSIGNMENT &amp; FILE SUBMISSION PIPELINE</text>
-  <line x1="36" y1="50" x2="1064" y2="50" stroke="#E5E7EB" stroke-width="1"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <g transform="translate(12, 22)">
+      <rect width="156" height="122" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-opacity="0.65" stroke-width="1.3"/>
+      <text x="14" y="26" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0D9488">01 · PUBLISH</text>
+      <text x="14" y="48" font-size="13" font-weight="700" fill="#0F172A">Upload File</text>
+      <text x="14" y="72" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">POST /faculty/</text>
+      <text x="14" y="86" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">material-upload</text>
+      <text x="14" y="108" font-size="10.5" fill="#334155">teaches() verified</text>
+    </g>
 
-  <!-- Node 1 -->
-  <rect x="36" y="76" width="190" height="148" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="52" y="100" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0D9488">01 · FACULTY PUBLISH</text>
-  <text x="52" y="124" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0A0B0D">Upload Material</text>
-  <text x="52" y="148" font-family="ui-monospace, monospace" font-size="10.5" fill="#4B5563">POST /api/faculty/</text>
-  <text x="52" y="163" font-family="ui-monospace, monospace" font-size="10.5" fill="#4B5563">material-upload</text>
-  <text x="52" y="190" font-family="-apple-system, sans-serif" font-size="11.5" fill="#374151">teaches() guard +</text>
-  <text x="52" y="206" font-family="-apple-system, sans-serif" font-size="11.5" fill="#374151">uploads/materials/</text>
+    <line x1="168" y1="83" x2="191" y2="83" stroke="#0D9488" stroke-width="1.5" class="flow" marker-end="url(#jn-l)"/>
 
-  <line x1="226" y1="150" x2="248" y2="150" stroke="#9CA3AF" stroke-width="1.5"/>
-  <polygon points="246,145 255,150 246,155" fill="#0D9488"/>
+    <g transform="translate(194, 22)">
+      <rect width="156" height="122" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-opacity="0.6" stroke-width="1.3"/>
+      <text x="14" y="26" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0284C7">02 · STREAM</text>
+      <text x="14" y="48" font-size="13" font-weight="700" fill="#0F172A">Enrolled Read</text>
+      <text x="14" y="72" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">GET /files/</text>
+      <text x="14" y="86" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">material/{id}</text>
+      <text x="14" y="108" font-size="10.5" fill="#334155">ENROLLMENT check</text>
+    </g>
 
-  <!-- Node 2 -->
-  <rect x="256" y="76" width="190" height="148" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="272" y="100" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0D9488">02 · ENROLLED READ</text>
-  <text x="272" y="124" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0A0B0D">Student Access</text>
-  <text x="272" y="148" font-family="ui-monospace, monospace" font-size="10.5" fill="#4B5563">GET /api/files/</text>
-  <text x="272" y="163" font-family="ui-monospace, monospace" font-size="10.5" fill="#4B5563">material/{id}</text>
-  <text x="272" y="190" font-family="-apple-system, sans-serif" font-size="11.5" fill="#374151">ENROLLMENT verified</text>
-  <text x="272" y="206" font-family="-apple-system, sans-serif" font-size="11.5" fill="#374151">before file stream</text>
+    <line x1="350" y1="83" x2="373" y2="83" stroke="#0D9488" stroke-width="1.5" class="flow" marker-end="url(#jn-l)"/>
 
-  <line x1="446" y1="150" x2="468" y2="150" stroke="#9CA3AF" stroke-width="1.5"/>
-  <polygon points="466,145 475,150 466,155" fill="#0D9488"/>
+    <g transform="translate(376, 22)">
+      <rect width="166" height="122" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-opacity="0.6" stroke-width="1.4"/>
+      <text x="14" y="26" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#BE123C">03 · SUBMIT</text>
+      <text x="14" y="48" font-size="13" font-weight="700" fill="#0F172A">50MB Upload</text>
+      <text x="14" y="72" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">POST /student/</text>
+      <text x="14" y="86" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">submit-upload</text>
+      <text x="14" y="108" font-size="10.5" fill="#334155">Path-safe disk store</text>
+    </g>
 
-  <!-- Node 3 -->
-  <rect x="476" y="76" width="190" height="148" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
-  <text x="492" y="100" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0D9488">03 · SOLUTION UPLOAD</text>
-  <text x="492" y="124" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0A0B0D">Student Submits</text>
-  <text x="492" y="148" font-family="ui-monospace, monospace" font-size="10.5" fill="#4B5563">POST /api/student/</text>
-  <text x="492" y="163" font-family="ui-monospace, monospace" font-size="10.5" fill="#4B5563">submit-upload</text>
-  <text x="492" y="190" font-family="-apple-system, sans-serif" font-size="11.5" fill="#374151">50MB max · path-safe</text>
-  <text x="492" y="206" font-family="-apple-system, sans-serif" font-size="11.5" fill="#374151">uploads/submissions/</text>
+    <line x1="542" y1="83" x2="565" y2="83" stroke="#0D9488" stroke-width="1.5" class="flow" marker-end="url(#jn-l)"/>
 
-  <line x1="666" y1="150" x2="688" y2="150" stroke="#9CA3AF" stroke-width="1.5"/>
-  <polygon points="686,145 695,150 686,155" fill="#0D9488"/>
+    <g transform="translate(568, 22)">
+      <rect width="160" height="122" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-opacity="0.6" stroke-width="1.3"/>
+      <text x="14" y="26" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#B45309">04 · GRADE</text>
+      <text x="14" y="48" font-size="13" font-weight="700" fill="#0F172A">Faculty Review</text>
+      <text x="14" y="72" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">POST /faculty/</text>
+      <text x="14" y="86" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">submission-grade</text>
+      <text x="14" y="108" font-size="10.5" fill="#334155">Marks + Feedback</text>
+    </g>
 
-  <!-- Node 4 -->
-  <rect x="696" y="76" width="190" height="148" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="712" y="100" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0D9488">04 · REVIEW &amp; GRADE</text>
-  <text x="712" y="124" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0A0B0D">Faculty Evaluates</text>
-  <text x="712" y="148" font-family="ui-monospace, monospace" font-size="10.5" fill="#4B5563">POST /api/faculty/</text>
-  <text x="712" y="163" font-family="ui-monospace, monospace" font-size="10.5" fill="#4B5563">submission-grade</text>
-  <text x="712" y="190" font-family="-apple-system, sans-serif" font-size="11.5" fill="#374151">Updates marks, status</text>
-  <text x="712" y="206" font-family="-apple-system, sans-serif" font-size="11.5" fill="#374151">&amp; feedback in MySQL</text>
+    <line x1="728" y1="83" x2="751" y2="83" stroke="#0D9488" stroke-width="1.5" class="flow" marker-end="url(#jn-l)"/>
 
-  <line x1="886" y1="150" x2="908" y2="150" stroke="#9CA3AF" stroke-width="1.5"/>
-  <polygon points="906,145 915,150 906,155" fill="#0D9488"/>
-
-  <!-- Node 5 -->
-  <rect x="916" y="76" width="148" height="148" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="932" y="100" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0D9488">05 · AUDIT</text>
-  <text x="932" y="124" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0A0B0D">Recorded</text>
-  <text x="932" y="148" font-family="ui-monospace, monospace" font-size="10.5" fill="#4B5563">audit_log</text>
-  <text x="932" y="163" font-family="ui-monospace, monospace" font-size="10.5" fill="#4B5563">student.html</text>
-  <text x="932" y="190" font-family="-apple-system, sans-serif" font-size="11.5" fill="#374151">Admin log +</text>
-  <text x="932" y="206" font-family="-apple-system, sans-serif" font-size="11.5" fill="#374151">student view</text>
-
-  <!-- Footer Note -->
-  <line x1="36" y1="248" x2="1064" y2="248" stroke="#E5E7EB" stroke-width="1"/>
-  <text x="36" y="274" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" fill="#4B5563">SECURITY BOUNDARY: Student uploads check ENROLLMENT · Faculty downloads check FACULTY_COURSE · Disk paths normalized via Path.startsWith()</text>
+    <g transform="translate(754, 22)">
+      <rect width="154" height="122" rx="10" fill="#ECFDF5" stroke="#16A34A" stroke-opacity="0.6" stroke-width="1.3"/>
+      <text x="14" y="26" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#15803D">05 · AUDIT</text>
+      <text x="14" y="48" font-size="13" font-weight="700" fill="#0F172A">Logged</text>
+      <text x="14" y="72" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">audit_log</text>
+      <text x="14" y="86" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">student.html</text>
+      <text x="14" y="108" font-size="10.5" fill="#334155">Live student view</text>
+    </g>
+  </g>
 </svg>

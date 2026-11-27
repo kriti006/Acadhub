@@ -1,72 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="AcadHub — The Campus, Reimagined">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" role="img" aria-label="AcadHub unified academic operating system connecting Student, Faculty, and Admin workflows through Spring Boot and MySQL">
   <defs>
-    <pattern id="grid-dark" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E222A" stroke-width="0.75"/>
-    </pattern>
+    <radialGradient id="ah-glow-d" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.42"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="ah-arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#2DD4BF"/>
+    </marker>
+    <marker id="ah-arr-sky-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#7FD8FF"/>
+    </marker>
+    <style>
+      .flow { stroke-dasharray: 5 7; animation: mv 1.3s linear infinite; }
+      @keyframes mv { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -24; } }
+      .pulse { animation: pu 2.2s ease-in-out infinite; }
+      .pulse2 { animation: pu 2.2s ease-in-out 0.7s infinite; }
+      .pulse3 { animation: pu 2.2s ease-in-out 1.4s infinite; }
+      @keyframes pu { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+      .spin { animation: sp 12s linear infinite; transform-origin: 460px 158px; }
+      .spin-r { animation: spr 18s linear infinite; transform-origin: 460px 158px; }
+      @keyframes sp { to { transform: rotate(360deg); } }
+      @keyframes spr { to { transform: rotate(-360deg); } }
+      .float { animation: fl 2.8s ease-in-out infinite; }
+      @keyframes fl { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
+    </style>
   </defs>
 
-  <!-- Canvas -->
-  <rect width="1200" height="440" fill="#0B0D10" rx="8"/>
-  <rect width="1200" height="440" fill="url(#grid-dark)" rx="8" opacity="0.7"/>
-  <rect x="0.75" y="0.75" width="1198.5" height="438.5" fill="none" stroke="#232832" stroke-width="1.5" rx="8"/>
+  <!-- Section Headers -->
+  <g font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, monospace" font-size="10.5" letter-spacing="2.2" font-weight="700">
+    <text x="20" y="26" fill="#7FD8FF">CAMPUS · ROLES</text>
+    <text x="460" y="26" fill="#2DD4BF" text-anchor="middle">ACADHUB · CORE</text>
+    <text x="900" y="26" fill="#FFD96B" text-anchor="end">UNIFIED · OUTPUT</text>
+  </g>
 
-  <!-- Editorial Top Rule -->
-  <line x1="56" y1="54" x2="1144" y2="54" stroke="#232832" stroke-width="1"/>
-  <circle cx="64" cy="34" r="4" fill="#14B8A6"/>
-  <text x="80" y="38" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="2.4" fill="#9CA3AF">ACADHUB — THE CAMPUS, REIMAGINED</text>
-  <text x="1144" y="38" text-anchor="end" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.6" fill="#6B7280">SPEC 2.0 · JAVA 17 · SPRING BOOT 3.5</text>
+  <!-- LEFT CARDS: 3 ROLES -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Segoe UI', sans-serif">
+    <!-- Student -->
+    <g transform="translate(16, 48)">
+      <rect width="268" height="62" rx="11" fill="rgba(127,216,255,0.10)" stroke="#7FD8FF" stroke-opacity="0.55" stroke-width="1.3"/>
+      <circle cx="22" cy="22" r="4.5" fill="#7FD8FF" class="pulse"/>
+      <text x="36" y="26" font-size="14" font-weight="700" fill="#F8FAFC">Student</text>
+      <text x="252" y="25" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#7FD8FF">student.html</text>
+      <text x="20" y="47" font-family="ui-monospace, monospace" font-size="10.5" fill="#CBD5E1">75% attendance · 50MB uploads</text>
+    </g>
 
-  <!-- Left Column: Typography & Thesis -->
-  <text x="56" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-3" fill="#F9FAFB">AcadHub</text>
-  <rect x="60" y="168" width="44" height="3" fill="#14B8A6"/>
+    <!-- Faculty -->
+    <g transform="translate(16, 127)">
+      <rect width="268" height="62" rx="11" fill="rgba(45,212,191,0.11)" stroke="#2DD4BF" stroke-opacity="0.65" stroke-width="1.3"/>
+      <circle cx="22" cy="22" r="4.5" fill="#2DD4BF" class="pulse2"/>
+      <text x="36" y="26" font-size="14" font-weight="700" fill="#F8FAFC">Faculty</text>
+      <text x="252" y="25" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#2DD4BF">faculty.html</text>
+      <text x="20" y="47" font-family="ui-monospace, monospace" font-size="10.5" fill="#CBD5E1">attendance · marks · grading</text>
+    </g>
 
-  <text x="56" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="-0.4" fill="#E5E7EB">A unified academic operating system.</text>
-  <text x="56" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9CA3AF">Connecting attendance compliance, trigger-verified grading, coursework</text>
-  <text x="56" y="275" font-family="-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9CA3AF">exchange, and institutional oversight inside one coherent workspace.</text>
+    <!-- Admin -->
+    <g transform="translate(16, 206)">
+      <rect width="268" height="62" rx="11" fill="rgba(201,179,255,0.10)" stroke="#C9B3FF" stroke-opacity="0.55" stroke-width="1.3"/>
+      <circle cx="22" cy="22" r="4.5" fill="#C9B3FF" class="pulse3"/>
+      <text x="36" y="26" font-size="14" font-weight="700" fill="#F8FAFC">Admin</text>
+      <text x="252" y="25" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#C9B3FF">admin.html</text>
+      <text x="20" y="47" font-family="ui-monospace, monospace" font-size="10.5" fill="#CBD5E1">rosters · transcripts · audit_log</text>
+    </g>
+  </g>
 
-  <!-- Bottom Metadata Strip -->
-  <line x1="56" y1="358" x2="660" y2="358" stroke="#232832" stroke-width="1"/>
-  <text x="56" y="386" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6B7280">ROLES</text>
-  <text x="56" y="405" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#E5E7EB">Student · Faculty · Admin</text>
+  <!-- FLOW LINES: LEFT -> CENTER -->
+  <path d="M 284 79 C 335 79, 345 140, 388 148" fill="none" stroke="#7FD8FF" stroke-width="1.6" stroke-opacity="0.7" class="flow" marker-end="url(#ah-arr-sky-d)"/>
+  <path d="M 284 158 L 384 158" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-opacity="0.85" class="flow" marker-end="url(#ah-arr-d)"/>
+  <path d="M 284 237 C 335 237, 345 176, 388 168" fill="none" stroke="#C9B3FF" stroke-width="1.6" stroke-opacity="0.7" class="flow" marker-end="url(#ah-arr-d)"/>
 
-  <text x="275" y="386" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6B7280">RUNTIMES</text>
-  <text x="275" y="405" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#E5E7EB">Web :8086 · Browser · CLI</text>
+  <!-- CENTER ENGINE -->
+  <circle cx="460" cy="158" r="82" fill="url(#ah-glow-d)"/>
+  <circle cx="460" cy="158" r="68" fill="none" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 5" class="spin"/>
+  <circle cx="460" cy="158" r="54" fill="none" stroke="#7FD8FF" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 6" class="spin-r"/>
+  <circle cx="460" cy="158" r="44" fill="#0F172A" stroke="#2DD4BF" stroke-width="1.8"/>
+  <text x="460" y="152" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800" fill="#2DD4BF">AcadHub</text>
+  <text x="460" y="169" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#E2E8F0">RBAC · SQL</text>
 
-  <text x="495" y="386" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6B7280">DATA ENGINE</text>
-  <text x="495" y="405" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#E5E7EB">MySQL 8.0 · JDBC</text>
+  <!-- Floating Status Pill Above Engine -->
+  <g transform="translate(402, 54)">
+    <g class="float">
+      <rect width="116" height="22" rx="11" fill="rgba(45,212,191,0.16)" stroke="#2DD4BF" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="58" y="14.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#5EEAD4">SPRING BOOT :8086</text>
+    </g>
+  </g>
 
-  <!-- Right Column: Architectural Ecosystem Diagram -->
-  <line x1="720" y1="84" x2="720" y2="405" stroke="#1E222A" stroke-width="1"/>
+  <!-- FLOW LINES: CENTER -> RIGHT -->
+  <path d="M 532 148 C 575 140, 585 79, 632 79" fill="none" stroke="#6DFFB0" stroke-width="1.6" stroke-opacity="0.75" class="flow" marker-end="url(#ah-arr-d)"/>
+  <path d="M 536 158 L 632 158" fill="none" stroke="#FFD96B" stroke-width="1.8" stroke-opacity="0.85" class="flow" marker-end="url(#ah-arr-d)"/>
+  <path d="M 532 168 C 575 176, 585 237, 632 237" fill="none" stroke="#FF8A9B" stroke-width="1.6" stroke-opacity="0.75" class="flow" marker-end="url(#ah-arr-d)"/>
 
-  <!-- Outer Geometric Rings -->
-  <circle cx="932" cy="245" r="142" fill="none" stroke="#1F242D" stroke-width="1" stroke-dasharray="4 6"/>
-  <circle cx="932" cy="245" r="94" fill="none" stroke="#282E3A" stroke-width="1"/>
+  <!-- RIGHT CARDS: OUTPUTS -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Segoe UI', sans-serif">
+    <!-- MySQL Trigger Engine -->
+    <g transform="translate(636, 48)">
+      <rect width="268" height="62" rx="11" fill="rgba(109,255,176,0.09)" stroke="#6DFFB0" stroke-opacity="0.55" stroke-width="1.3"/>
+      <text x="20" y="26" font-size="13.5" font-weight="700" fill="#6DFFB0">Trigger-Verified Grades</text>
+      <text x="20" y="47" font-family="ui-monospace, monospace" font-size="10.5" fill="#CBD5E1">O..F auto-grade + Pass/Fail</text>
+    </g>
 
-  <!-- Connection Spokes -->
-  <line x1="932" y1="245" x2="932" y2="120" stroke="#2F3746" stroke-width="1.2"/>
-  <line x1="932" y1="245" x2="824" y2="310" stroke="#2F3746" stroke-width="1.2"/>
-  <line x1="932" y1="245" x2="1040" y2="310" stroke="#2F3746" stroke-width="1.2"/>
+    <!-- At-Risk & Matrix -->
+    <g transform="translate(636, 127)">
+      <rect width="268" height="62" rx="11" fill="rgba(255,217,107,0.09)" stroke="#FFD96B" stroke-opacity="0.55" stroke-width="1.3"/>
+      <text x="20" y="26" font-size="13.5" font-weight="700" fill="#FFD96B">360° Course Analytics</text>
+      <text x="20" y="47" font-family="ui-monospace, monospace" font-size="10.5" fill="#CBD5E1">at_risk_students &amp; transcripts</text>
+    </g>
 
-  <!-- Center Core -->
-  <rect x="876" y="218" width="112" height="54" rx="4" fill="#13171E" stroke="#14B8A6" stroke-width="1.5"/>
-  <text x="932" y="242" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.5" fill="#14B8A6">CORE ENGINE</text>
-  <text x="932" y="259" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#D1D5DB">RBAC · SQL · Files</text>
-
-  <!-- Top Node: Admin -->
-  <rect x="862" y="84" width="140" height="44" rx="4" fill="#141820" stroke="#2D3340" stroke-width="1.2"/>
-  <circle cx="880" cy="106" r="3.5" fill="#F9FAFB"/>
-  <text x="893" y="103" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#F9FAFB">ADMIN</text>
-  <text x="893" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#9CA3AF">Governance &amp; Audit</text>
-
-  <!-- Bottom-Left Node: Faculty -->
-  <rect x="748" y="302" width="146" height="44" rx="4" fill="#141820" stroke="#2D3340" stroke-width="1.2"/>
-  <circle cx="766" cy="324" r="3.5" fill="#14B8A6"/>
-  <text x="779" y="321" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#F9FAFB">FACULTY</text>
-  <text x="779" y="335" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#9CA3AF">Instruction &amp; Grading</text>
-
-  <!-- Bottom-Right Node: Student -->
-  <rect x="970" y="302" width="146" height="44" rx="4" fill="#141820" stroke="#2D3340" stroke-width="1.2"/>
-  <circle cx="988" cy="324" r="3.5" fill="#9CA3AF"/>
-  <text x="1001" y="321" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#F9FAFB">STUDENT</text>
-  <text x="1001" y="335" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#9CA3AF">Progress &amp; Coursework</text>
+    <!-- 50MB File Vault + Dual Mode -->
+    <g transform="translate(636, 206)">
+      <rect width="268" height="62" rx="11" fill="rgba(255,138,155,0.09)" stroke="#FF8A9B" stroke-opacity="0.55" stroke-width="1.3"/>
+      <text x="20" y="26" font-size="13.5" font-weight="700" fill="#FF8A9B">50MB Vault &amp; Offline Mode</text>
+      <text x="20" y="47" font-family="ui-monospace, monospace" font-size="10.5" fill="#CBD5E1">uploads/ + localStorage fallback</text>
+    </g>
+  </g>
 </svg>

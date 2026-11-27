@@ -1,42 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 240" width="1100" height="240" role="img" aria-label="AcadHub Closed-Loop Academic Accountability">
-  <rect width="1100" height="240" fill="#0B0D10" rx="6"/>
-  <rect x="0.75" y="0.75" width="1098.5" height="238.5" fill="none" stroke="#232832" stroke-width="1.5" rx="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" role="img" aria-label="Closed-loop academic accountability cycle connecting Admin, Faculty, and Student">
+  <defs>
+    <marker id="id-arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#2DD4BF"/>
+    </marker>
+    <style>
+      .flow { stroke-dasharray: 5 6; animation: mv 1.4s linear infinite; }
+      @keyframes mv { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -22; } }
+    </style>
+  </defs>
 
-  <text x="36" y="36" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="2" fill="#6B7280">00 / PRODUCT MODEL — CLOSED-LOOP ACADEMIC ACCOUNTABILITY</text>
-  <line x1="36" y1="50" x2="1064" y2="50" stroke="#1E222A" stroke-width="1"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <!-- Step 1 -->
+    <g transform="translate(16, 20)">
+      <rect width="262" height="130" rx="12" fill="rgba(201,179,255,0.09)" stroke="#C9B3FF" stroke-opacity="0.55" stroke-width="1.3"/>
+      <text x="18" y="28" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#C9B3FF">01 · PROVISION</text>
+      <text x="18" y="54" font-size="16" font-weight="700" fill="#F8FAFC">Admin Setup</text>
+      <text x="18" y="80" font-size="12.5" fill="#CBD5E1">Creates accounts, maps courses,</text>
+      <text x="18" y="99" font-size="12.5" fill="#CBD5E1">assigns faculty &amp; audits risk.</text>
+    </g>
 
-  <!-- Step 1: Admin -->
-  <rect x="36" y="76" width="290" height="126" rx="4" fill="#13171E" stroke="#2D3340" stroke-width="1.2"/>
-  <text x="56" y="102" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#14B8A6">01 · INSTITUTIONAL SETUP</text>
-  <text x="56" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#F9FAFB">Admin Governance</text>
-  <text x="56" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#9CA3AF">Creates accounts, provisions courses,</text>
-  <text x="56" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#9CA3AF">binds faculty rosters, and audits risk.</text>
+    <line x1="278" y1="85" x2="326" y2="85" stroke="#2DD4BF" stroke-width="1.8" class="flow" marker-end="url(#id-arr-d)"/>
 
-  <!-- Arrow 1->2 -->
-  <line x1="326" y1="139" x2="394" y2="139" stroke="#4B5563" stroke-width="1.5"/>
-  <polygon points="394,134 404,139 394,144" fill="#14B8A6"/>
+    <!-- Step 2 -->
+    <g transform="translate(329, 20)">
+      <rect width="262" height="130" rx="12" fill="rgba(45,212,191,0.10)" stroke="#2DD4BF" stroke-opacity="0.7" stroke-width="1.4"/>
+      <text x="18" y="28" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#2DD4BF">02 · EXECUTE</text>
+      <text x="18" y="54" font-size="16" font-weight="700" fill="#F8FAFC">Faculty Operations</text>
+      <text x="18" y="80" font-size="12.5" fill="#CBD5E1">Marks attendance, uploads files,</text>
+      <text x="18" y="99" font-size="12.5" fill="#CBD5E1">enters marks &amp; grades work.</text>
+    </g>
 
-  <!-- Step 2: Faculty -->
-  <rect x="405" y="76" width="290" height="126" rx="4" fill="#13171E" stroke="#14B8A6" stroke-width="1.2"/>
-  <text x="425" y="102" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#14B8A6">02 · COURSE EXECUTION</text>
-  <text x="425" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#F9FAFB">Faculty Operations</text>
-  <text x="425" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#9CA3AF">Records attendance, publishes files,</text>
-  <text x="425" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#9CA3AF">enters marks &amp; evaluates submissions.</text>
+    <line x1="591" y1="85" x2="639" y2="85" stroke="#2DD4BF" stroke-width="1.8" class="flow" marker-end="url(#id-arr-d)"/>
 
-  <!-- Arrow 2->3 -->
-  <line x1="695" y1="139" x2="763" y2="139" stroke="#4B5563" stroke-width="1.5"/>
-  <polygon points="763,134 773,139 763,144" fill="#14B8A6"/>
+    <!-- Step 3 -->
+    <g transform="translate(642, 20)">
+      <rect width="262" height="130" rx="12" fill="rgba(127,216,255,0.09)" stroke="#7FD8FF" stroke-opacity="0.55" stroke-width="1.3"/>
+      <text x="18" y="28" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#7FD8FF">03 · TRACK</text>
+      <text x="18" y="54" font-size="16" font-weight="700" fill="#F8FAFC">Student Progress</text>
+      <text x="18" y="80" font-size="12.5" fill="#CBD5E1">Tracks 75% eligibility, downloads</text>
+      <text x="18" y="99" font-size="12.5" fill="#CBD5E1">notes &amp; submits solutions.</text>
+    </g>
 
-  <!-- Step 3: Student -->
-  <rect x="774" y="76" width="290" height="126" rx="4" fill="#13171E" stroke="#2D3340" stroke-width="1.2"/>
-  <text x="794" y="102" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#14B8A6">03 · LEARNER FEEDBACK</text>
-  <text x="794" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#F9FAFB">Student Workspace</text>
-  <text x="794" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#9CA3AF">Tracks 75% attendance, views grades,</text>
-  <text x="794" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#9CA3AF">downloads notes &amp; submits solutions.</text>
-
-  <!-- Return Telemetry Line -->
-  <path d="M 919 202 L 919 220 L 181 220 L 181 208" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="4 4"/>
-  <polygon points="176,208 181,202 186,208" fill="#6B7280"/>
-  <rect x="442" y="211" width="216" height="18" fill="#0B0D10"/>
-  <text x="550" y="224" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10" fill="#9CA3AF">AT-RISK SIGNALS &amp; AUDIT TELEMETRY</text>
+    <!-- Return Telemetry Loop -->
+    <path d="M 773 150 L 773 188 L 147 188 L 147 158" fill="none" stroke="#FFD96B" stroke-opacity="0.7" stroke-width="1.5" class="flow" marker-end="url(#id-arr-d)"/>
+    <rect x="330" y="176" width="260" height="24" rx="12" fill="#131926" stroke="#FFD96B" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="460" y="191.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#FFD96B">AT-RISK SIGNALS &amp; AUDIT TELEMETRY</text>
+  </g>
 </svg>

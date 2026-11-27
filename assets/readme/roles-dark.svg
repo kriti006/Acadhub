@@ -1,50 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 280" width="1100" height="280" role="img" aria-label="AcadHub Three Role Workspaces">
-  <rect width="1100" height="280" fill="#0B0D10" rx="6"/>
-  <rect x="0.75" y="0.75" width="1098.5" height="278.5" fill="none" stroke="#232832" stroke-width="1.5" rx="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 230" role="img" aria-label="AcadHub Three Role Workspaces: Student, Faculty, Admin">
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <!-- Student -->
+    <g transform="translate(12, 16)">
+      <rect width="284" height="198" rx="12" fill="rgba(127,216,255,0.09)" stroke="#7FD8FF" stroke-opacity="0.55" stroke-width="1.3"/>
+      <text x="20" y="30" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#7FD8FF">01 · STUDENT</text>
+      <text x="20" y="54" font-size="16" font-weight="700" fill="#F8FAFC">Learner Workspace</text>
+      <line x1="20" y1="68" x2="264" y2="68" stroke="#7FD8FF" stroke-opacity="0.25"/>
+      <text x="20" y="92" font-size="12" fill="#E2E8F0">• Marks &amp; 75% attendance donuts</text>
+      <text x="20" y="114" font-size="12" fill="#E2E8F0">• Enrolled-only material vault</text>
+      <text x="20" y="136" font-size="12" fill="#E2E8F0">• 50MB file &amp; link submissions</text>
+      <text x="20" y="158" font-size="12" fill="#E2E8F0">• Campus notices &amp; grades</text>
+      <text x="20" y="182" font-family="ui-monospace, monospace" font-size="10" fill="#7FD8FF">student.html · /api/student/*</text>
+    </g>
 
-  <!-- Card 1: Student -->
-  <rect x="28" y="28" width="332" height="224" rx="4" fill="#13171E" stroke="#2D3340" stroke-width="1.2"/>
-  <g stroke="#14B8A6" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <polygon points="62,56 76,63 62,70 48,63"/>
-    <path d="M53,66 v7 c0,2.5 18,2.5 18,0 v-7"/>
-  </g>
-  <text x="92" y="61" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#14B8A6">ROLE 01</text>
-  <text x="92" y="79" font-family="-apple-system, sans-serif" font-size="17" font-weight="700" fill="#F9FAFB">Student</text>
-  <line x1="48" y1="96" x2="340" y2="96" stroke="#232832"/>
-  <text x="48" y="122" font-family="-apple-system, sans-serif" font-size="12.5" fill="#D1D5DB">• Dual donut marks &amp; attendance view</text>
-  <text x="48" y="145" font-family="-apple-system, sans-serif" font-size="12.5" fill="#D1D5DB">• Subject-isolated material library</text>
-  <text x="48" y="168" font-family="-apple-system, sans-serif" font-size="12.5" fill="#D1D5DB">• 50MB file &amp; link work submissions</text>
-  <text x="48" y="191" font-family="-apple-system, sans-serif" font-size="12.5" fill="#D1D5DB">• Campus notices &amp; teacher feedback</text>
-  <text x="48" y="228" font-family="ui-monospace, monospace" font-size="10.5" fill="#6B7280">SURFACE: student.html · /api/student/*</text>
+    <!-- Faculty -->
+    <g transform="translate(318, 16)">
+      <rect width="284" height="198" rx="12" fill="rgba(45,212,191,0.10)" stroke="#2DD4BF" stroke-opacity="0.7" stroke-width="1.4"/>
+      <text x="20" y="30" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#2DD4BF">02 · FACULTY</text>
+      <text x="20" y="54" font-size="16" font-weight="700" fill="#F8FAFC">Course Operations</text>
+      <line x1="20" y1="68" x2="264" y2="68" stroke="#2DD4BF" stroke-opacity="0.3"/>
+      <text x="20" y="92" font-size="12" fill="#E2E8F0">• Daily Present/Absent attendance</text>
+      <text x="20" y="114" font-size="12" fill="#E2E8F0">• Trigger-validated marks (O..F)</text>
+      <text x="20" y="136" font-size="12" fill="#E2E8F0">• Drag-drop 50MB material host</text>
+      <text x="20" y="158" font-size="12" fill="#E2E8F0">• Submission grading &amp; feedback</text>
+      <text x="20" y="182" font-family="ui-monospace, monospace" font-size="10" fill="#2DD4BF">faculty.html · /api/faculty/*</text>
+    </g>
 
-  <!-- Card 2: Faculty -->
-  <rect x="384" y="28" width="332" height="224" rx="4" fill="#13171E" stroke="#14B8A6" stroke-width="1.2"/>
-  <g stroke="#14B8A6" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="404" y="54" width="24" height="19" rx="2"/>
-    <line x1="410" y1="60" x2="422" y2="60"/>
-    <line x1="410" y1="66" x2="418" y2="66"/>
+    <!-- Admin -->
+    <g transform="translate(624, 16)">
+      <rect width="284" height="198" rx="12" fill="rgba(201,179,255,0.09)" stroke="#C9B3FF" stroke-opacity="0.55" stroke-width="1.3"/>
+      <text x="20" y="30" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#C9B3FF">03 · ADMIN</text>
+      <text x="20" y="54" font-size="16" font-weight="700" fill="#F8FAFC">Campus Governance</text>
+      <line x1="20" y1="68" x2="264" y2="68" stroke="#C9B3FF" stroke-opacity="0.25"/>
+      <text x="20" y="92" font-size="12" fill="#E2E8F0">• Enrollment graph &amp; mapping</text>
+      <text x="20" y="114" font-size="12" fill="#E2E8F0">• At-risk early warning guard</text>
+      <text x="20" y="136" font-size="12" fill="#E2E8F0">• User provisioning &amp; transcripts</text>
+      <text x="20" y="158" font-size="12" fill="#E2E8F0">• Timetables, notices &amp; audit log</text>
+      <text x="20" y="182" font-family="ui-monospace, monospace" font-size="10" fill="#C9B3FF">admin.html · /api/admin/*</text>
+    </g>
   </g>
-  <text x="444" y="61" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#14B8A6">ROLE 02</text>
-  <text x="444" y="79" font-family="-apple-system, sans-serif" font-size="17" font-weight="700" fill="#F9FAFB">Faculty</text>
-  <line x1="404" y1="96" x2="696" y2="96" stroke="#232832"/>
-  <text x="404" y="122" font-family="-apple-system, sans-serif" font-size="12.5" fill="#D1D5DB">• Daily course attendance recording</text>
-  <text x="404" y="145" font-family="-apple-system, sans-serif" font-size="12.5" fill="#D1D5DB">• Trigger-validated marks &amp; auto-grade</text>
-  <text x="404" y="168" font-family="-apple-system, sans-serif" font-size="12.5" fill="#D1D5DB">• Drag-drop material &amp; assignment host</text>
-  <text x="404" y="191" font-family="-apple-system, sans-serif" font-size="12.5" fill="#D1D5DB">• Submission grading &amp; audit logging</text>
-  <text x="404" y="228" font-family="ui-monospace, monospace" font-size="10.5" fill="#6B7280">SURFACE: faculty.html · /api/faculty/*</text>
-
-  <!-- Card 3: Admin -->
-  <rect x="740" y="28" width="332" height="224" rx="4" fill="#13171E" stroke="#2D3340" stroke-width="1.2"/>
-  <g stroke="#14B8A6" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M772,52 l11,4 v7 c0,6 -4.5,10.5 -11,13 c-6.5,-2.5 -11,-7 -11,-13 v-7 z"/>
-    <polyline points="768,64 771,67 777,60"/>
-  </g>
-  <text x="800" y="61" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#14B8A6">ROLE 03</text>
-  <text x="800" y="79" font-family="-apple-system, sans-serif" font-size="17" font-weight="700" fill="#F9FAFB">Admin</text>
-  <line x1="760" y1="96" x2="1052" y2="96" stroke="#232832"/>
-  <text x="760" y="122" font-family="-apple-system, sans-serif" font-size="12.5" fill="#D1D5DB">• Enrollment graph &amp; mapping matrix</text>
-  <text x="760" y="145" font-family="-apple-system, sans-serif" font-size="12.5" fill="#D1D5DB">• At-risk student early-warning list</text>
-  <text x="760" y="168" font-family="-apple-system, sans-serif" font-size="12.5" fill="#D1D5DB">• User provisioning &amp; printable transcripts</text>
-  <text x="760" y="191" font-family="-apple-system, sans-serif" font-size="12.5" fill="#D1D5DB">• Timetables, notices &amp; audit trail</text>
-  <text x="760" y="228" font-family="ui-monospace, monospace" font-size="10.5" fill="#6B7280">SURFACE: admin.html · /api/admin/*</text>
 </svg>
