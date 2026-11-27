@@ -96,7 +96,7 @@ INSERT IGNORE INTO timetables (timetable_id, course_code, course_name, day_of_we
 -- Seed initial audit log entries
 INSERT IGNORE INTO audit_log (log_id, username, action, details) VALUES
 (1, 'doaa30', 'System Initialized', 'AcadHub platform version 2.0 active with 360 degree accountability.'),
-(2, 'rumneek24', 'Attendance Recorded', 'Daily attendance marked for UCS310 Database Management Systems.'),
+(2, 'raj24', 'Attendance Recorded', 'Daily attendance marked for UCS310 Database Management Systems.'),
 (3, 'doaa30', 'Course Enrollment', 'Enrolled student 102403111 in UCS310, UCS520, UCS503.');
 
 -- Update sample study materials with due dates & maximum marks

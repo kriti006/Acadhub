@@ -113,7 +113,7 @@ $env:DB_PASSWORD = "your_mysql_password"
 | :--- | :--- | :--- | :--- |
 | **Student** (`Kriti`) | `kriti16` | `kri16` | Marks & `75%` attendance donuts, course materials, `50 MB` assignment upload |
 | **Student** (`Lavdeep`) | `lavdeep23` | `lav23` | Enrolled in `UCS310` & `CS102` |
-| **Faculty** (`Rumneek`) | `rumneek24` | `rum24` | Mark attendance, enter trigger-graded marks, publish files, grade submissions |
+| **Faculty** (`Prof. Raj Sharma`) | `raj24` | `raj24` | Mark attendance, enter trigger-graded marks, publish files, grade submissions |
 | **Admin** (`Admin1`) | `doaa30` | `adm@123` | Course-faculty matrix, at-risk guard, user creation, transcripts, audit logs |
 
 <br/><br/>

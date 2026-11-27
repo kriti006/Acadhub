@@ -360,7 +360,7 @@
       if (!u) {
         const p = document.body.dataset.page;
         if (p === 'student') u = { name: 'Kriti Sharma', role: 'Student', username: 'kriti16', roll_no: 102403111 };
-        else if (p === 'faculty') u = { name: 'Dr. Rumneek Kaur', role: 'Faculty', username: 'rumneek24', faculty_id: 1 };
+        else if (p === 'faculty') u = { name: 'Prof. Raj Sharma', role: 'Faculty', username: 'raj24', faculty_id: 1 };
         else if (p === 'admin') u = { name: 'Dean of Academic Affairs', role: 'Admin', username: 'doaa30', user_id: 3 };
         else u = { name: 'Kriti Sharma', role: 'Student', username: 'kriti16' };
       }
@@ -941,7 +941,7 @@
   // ============================================================
   const DEMO_ACCOUNTS = {
     STUDENT: { u: 'kriti16', p: 'kri16' },
-    FACULTY: { u: 'rumneek24', p: 'rum24' },
+    FACULTY: { u: 'raj24', p: 'raj24' },
     ADMIN:   { u: 'doaa30', p: 'adm@123' }
   };
 
