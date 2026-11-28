@@ -1,654 +1,528 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#06131b">
-<title>AcadHub â€” Your Academic Life, Simplified</title>
+<meta name="theme-color" content="#050E14">
+<title>AcadHub — Campus Life, Simplified</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-:root{
---bg:#050e14;--panel:#0b1921;--text:#eaf7f8;
---muted:#91aab3;--teal:#14b8a6;--sky:#38bdf8;
---violet:#a855f7;--line:rgba(91,190,204,.16);
---grad:linear-gradient(115deg,#14b8a6,#0ea5e9 52%,#a855f7);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
-
-body:before{
-content:"";position:fixed;inset:0;z-index:-2;
-background:
-radial-gradient(ellipse at 15% 12%,rgba(20,184,166,.18),transparent 34%),
-radial-gradient(ellipse at 83% 35%,rgba(56,189,248,.15),transparent 35%),
-radial-gradient(ellipse at 55% 88%,rgba(168,85,247,.13),transparent 38%),
-linear-gradient(145deg,#071820,#050e14 55%,#08131d);
-}
-.stars{
-position:fixed;inset:0;z-index:-1;pointer-events:none;
-background-image:
-radial-gradient(#14b8a6 1.4px,transparent 1.8px),
-radial-gradient(#38bdf8 1px,transparent 1.5px),
-radial-gradient(#a855f7 1.2px,transparent 1.7px);
-background-size:230px 190px,310px 260px,370px 300px;
-background-position:20px 30px,100px 90px,170px 40px;
-opacity:.32;
-}
-
-/* NAVIGATION */
-.nav{
-height:78px;position:sticky;top:0;z-index:20;
-display:flex;align-items:center;justify-content:space-between;
-padding:0 clamp(20px,5vw,76px);
-background:rgba(5,17,24,.78);
-backdrop-filter:blur(18px);
-border-bottom:1px solid var(--line);
-}
-.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:900}
-.logo{
-width:37px;height:37px;border-radius:11px;
-display:grid;place-items:center;color:#06131b;
-font-size:21px;font-weight:900;
-background:linear-gradient(135deg,var(--teal),var(--sky),var(--violet));
-box-shadow:0 0 24px #14b8a655;
-}
-.navlinks{display:flex;align-items:center;gap:30px;color:#b5c8ce;font-size:13px;font-weight:700}
-.navlinks a:hover{color:#5eead4}
-.navright{display:flex;align-items:center;gap:12px}
-.term{
-font-size:11px;font-weight:800;color:#c084fc;
-border:1px solid #a855f74d;background:#a855f714;
-padding:9px 13px;border-radius:30px;
-}
-.btn{
-display:inline-flex;align-items:center;justify-content:center;
-gap:10px;border:0;border-radius:12px;padding:13px 19px;
-background:var(--grad);background-size:180% auto;color:white;
-font-size:13px;font-weight:800;
-box-shadow:0 8px 25px #0284c755;
-transition:.25s;cursor:pointer;
-}
-.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 12px 32px #0284c777}
-.btn-outline{background:rgba(255,255,255,.035);border:1px solid #38bdf855;box-shadow:none;color:#dffbff}
-.btn-outline:hover{background:#38bdf81b}
-.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px}
-
-/* HERO */
-.hero{
-min-height:650px;max-width:1220px;margin:auto;
-padding:90px 28px 80px;
-display:grid;grid-template-columns:1.08fr .92fr;
-align-items:center;gap:45px;
-}
-.eyebrow{
-display:inline-flex;align-items:center;gap:9px;
-padding:8px 14px;border:1px solid #14b8a655;
-border-radius:30px;background:#14b8a614;color:#5eead4;
-font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-}
-.pulse{width:7px;height:7px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 12px #2dd4bf}
-.hero h1{
-font-size:clamp(45px,6vw,76px);line-height:1.06;
-letter-spacing:-4px;margin:24px 0 18px;font-weight:900;
-}
-.gradient{
-background:linear-gradient(100deg,#fff 5%,#5eead4 38%,#38bdf8 68%,#c084fc 100%);
-background-clip:text;-webkit-background-clip:text;color:transparent;
-}
-.hero p{max-width:570px;color:var(--muted);font-size:16px;line-height:1.85;margin:0 0 28px}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
-.trust{display:flex;align-items:center;gap:13px;margin-top:35px;color:#91aab3;font-size:11px;font-weight:600}
-.trustline{height:1px;width:35px;background:#14b8a6}
-
-/* ANIMATED DASHBOARD GRAPHICS */
-.visual{position:relative;min-height:440px;display:grid;place-items:center}
-.orbit{
-position:absolute;width:min(420px,90vw);aspect-ratio:1;
-border:1px solid #38bdf833;border-radius:50%;
-box-shadow:0 0 70px #0ea5e91a,inset 0 0 70px #a855f70c;
-animation:spin 36s linear infinite;
-}
-.orbit:before,.orbit:after{
-content:"";position:absolute;border:1px solid #a855f744;
-border-radius:50%;inset:35px;
-transform:rotateX(65deg) rotate(25deg);
-}
-.orbit:after{inset:70px;border-color:#14b8a655;transform:rotateX(65deg) rotate(-35deg)}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-.dashboard{
-position:relative;width:min(410px,95%);padding:22px;
-border:1px solid #38bdf84a;border-radius:22px;
-background:linear-gradient(145deg,rgba(15,39,49,.96),rgba(8,22,31,.94));
-box-shadow:0 30px 90px #0009,0 0 55px #0ea5e922;
-transform:rotate(-2deg);
-}
-.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.dash-title{font-size:14px;font-weight:800}
-.live{font-size:9px;color:#5eead4;background:#14b8a61c;border:1px solid #14b8a644;padding:6px 9px;border-radius:20px}
-.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.metric{padding:15px;border:1px solid var(--line);border-radius:13px;background:#ffffff06}
-.metric small{display:block;color:#91aab3;font-size:10px;margin-bottom:9px}
-.metric strong{font-size:23px;letter-spacing:-1px}
-.metric em{font-style:normal;color:#5eead4;font-size:10px;margin-left:5px}
-.progress{height:5px;background:#ffffff12;border-radius:8px;margin-top:12px;overflow:hidden}
-.progress i{display:block;height:100%;border-radius:8px;background:var(--grad)}
-
-/* FEATURES */
-.section{max-width:1160px;margin:auto;padding:78px 28px}
-.section-head{text-align:center;max-width:670px;margin:0 auto 42px}
-.kicker{color:#5eead4;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-.section h2{font-size:clamp(29px,4vw,43px);letter-spacing:-1.8px;margin:12px 0}
-.section-head p{color:var(--muted);line-height:1.8;font-size:14px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.feature,.role{
-position:relative;padding:23px;border:1px solid var(--line);
-border-radius:17px;background:linear-gradient(145deg,#102630b8,#0a1820d9);
-transition:.25s;overflow:hidden;
-}
-.feature:hover,.role:hover{transform:translateY(-5px);border-color:#38bdf866;box-shadow:0 18px 45px #0004}
-.feature-icon{
-width:43px;height:43px;display:grid;place-items:center;
-border-radius:13px;font-size:20px;margin-bottom:18px;
-background:#14b8a61c;border:1px solid #14b8a644;
-}
-.feature:nth-child(2) .feature-icon,.role:nth-child(2) .role-icon{background:#38bdf81a;border-color:#38bdf844}
-.feature:nth-child(3) .feature-icon,.role:nth-child(3) .role-icon{background:#a855f71c;border-color:#a855f744}
-.feature h3,.role h3{font-size:15px;margin:0 0 9px}
-.feature p,.role p{color:var(--muted);font-size:12px;line-height:1.8;margin:0}
-
-/* THREE PORTALS */
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.role{padding:26px}
-.role-icon{
-width:49px;height:49px;display:grid;place-items:center;
-border-radius:15px;font-size:23px;margin-bottom:17px;
-background:#14b8a61c;border:1px solid #14b8a644;
-}
-.role ul{list-style:none;padding:0;margin:17px 0 0;display:grid;gap:9px;color:#b7cbd1;font-size:11px}
-.role li{display:flex;align-items:center;gap:8px}
-.role li:before{content:'';width:6px;height:6px;border-radius:50%;background:#14b8a6;flex-shrink:0}
-.role-link{display:inline-block;margin-top:19px;color:#5eead4;font-size:11px;font-weight:800}
-
-/* THEME TOGGLE BUTTON */
-.theme-toggle{
-  width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
-  background:rgba(255,255,255,.05);color:var(--text);
-  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
-  transition:all .2s ease;
-}
-.theme-toggle:hover{background:rgba(255,255,255,.1);border-color:var(--teal)}
-.theme-toggle svg,.menu svg{width:18px;height:18px;display:block}
-[data-theme="dark"] .theme-toggle svg:nth-child(2){display:none}
-[data-theme="light"] .theme-toggle svg:nth-child(1){display:none}
-
-/* HIGH CONTRAST MODERN LIGHT THEME */
-[data-theme="light"] {
-  --bg: #EEF2F6;
-  --panel: #FFFFFF;
-  --text: #0F172A;
-  --muted: #475569;
-  --teal: #0D9488;
-  --sky: #0284C7;
-  --violet: #2563EB;
-  --line: #CBD5E1;
-  --grad: linear-gradient(135deg, #0284C7, #2563EB);
-}
-[data-theme="light"] body:before {
-  display: none !important;
-}
-[data-theme="light"] body {
-  background: #EEF2F6 !important;
-  color: #0F172A !important;
-}
-[data-theme="light"] .stars {
-  display: none !important;
-}
-[data-theme="light"] .nav {
-  background: rgba(255, 255, 255, 0.95) !important;
-  border-bottom: 1.5px solid #CBD5E1 !important;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05) !important;
-  backdrop-filter: saturate(180%) blur(20px) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
-}
-[data-theme="light"] .brand {
-  color: #0F172A !important;
-  font-weight: 900 !important;
-}
-[data-theme="light"] .logo {
-  background: linear-gradient(135deg, #0284C7, #2563EB) !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3) !important;
-}
-[data-theme="light"] .navlinks {
-  color: #334155 !important;
-  font-weight: 700 !important;
-}
-[data-theme="light"] .navlinks a:hover {
-  color: #0284C7 !important;
-}
-[data-theme="light"] .term {
-  color: #0284C7 !important;
-  border: 1.5px solid #CBD5E1 !important;
-  background: #E0F2FE !important;
-  font-weight: 800 !important;
-}
-[data-theme="light"] .btn {
-  background: linear-gradient(135deg, #0284C7, #2563EB) !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35) !important;
-}
-[data-theme="light"] .btn:hover {
-  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45) !important;
-}
-[data-theme="light"] .btn-outline {
-  background: #FFFFFF !important;
-  border: 1.5px solid #CBD5E1 !important;
-  color: #0284C7 !important;
-  font-weight: 700 !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
-}
-[data-theme="light"] .btn-outline:hover {
-  background: #F1F5F9 !important;
-  border-color: #94A3B8 !important;
-}
-[data-theme="light"] .menu {
-  color: #0F172A !important;
-  border: 1.5px solid #CBD5E1 !important;
-  background: #FFFFFF !important;
-}
-[data-theme="light"] .hero h1 {
-  color: #0F172A !important;
-}
-[data-theme="light"] .hero p {
-  color: #475569 !important;
-  font-weight: 500 !important;
-}
-[data-theme="light"] .hero b {
-  color: #0F172A !important;
-}
-[data-theme="light"] .eyebrow {
-  background: #E0F2FE !important;
-  border: 1.5px solid #BAE6FD !important;
-  color: #0284C7 !important;
-  font-weight: 800 !important;
-}
-[data-theme="light"] .pulse {
-  background: #0284C7 !important;
-  box-shadow: 0 0 8px rgba(2, 132, 199, 0.6) !important;
-}
-[data-theme="light"] .gradient {
-  background: linear-gradient(100deg, #0F172A 20%, #0284C7 65%, #2563EB 100%) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
-  color: transparent !important;
-}
-[data-theme="light"] .trust {
-  color: #475569 !important;
-  font-weight: 700 !important;
-}
-[data-theme="light"] .trustline {
-  background: #0284C7 !important;
-}
-[data-theme="light"] .orbit {
-  display: none !important;
-}
-[data-theme="light"] .visual {
-  position: relative !important;
-}
-[data-theme="light"] .dashboard {
-  transform: none !important;
-  background: #FFFFFF !important;
-  border: 1.5px solid #CBD5E1 !important;
-  box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.12), 0 0 1px 1px rgba(15, 23, 42, 0.04) !important;
-  border-radius: 20px !important;
-  position: relative !important;
-  z-index: 1 !important;
-}
-[data-theme="light"] .dash-top {
-  border-bottom: 1.5px solid #E2E8F0 !important;
-  padding-bottom: 12px !important;
-  margin-bottom: 16px !important;
-}
-[data-theme="light"] .dash-title {
-  color: #0F172A !important;
-  font-weight: 800 !important;
-}
-[data-theme="light"] .live {
-  color: #0284C7 !important;
-  background: #E0F2FE !important;
-  border: 1.5px solid #BAE6FD !important;
-  font-weight: 800 !important;
-}
-[data-theme="light"] .metric {
-  background: #F8FAFC !important;
-  border: 1.5px solid #CBD5E1 !important;
-  border-radius: 12px !important;
-}
-[data-theme="light"] .metric strong {
-  color: #0F172A !important;
-  font-weight: 900 !important;
-}
-[data-theme="light"] .metric small {
-  color: #475569 !important;
-  font-weight: 700 !important;
-}
-[data-theme="light"] .metric em {
-  color: #0284C7 !important;
-  font-weight: 700 !important;
-}
-[data-theme="light"] .progress {
-  background: #CBD5E1 !important;
-}
-[data-theme="light"] .progress i {
-  background: linear-gradient(90deg, #0284C7, #2563EB) !important;
-}
-[data-theme="light"] .feature,
-[data-theme="light"] .role {
-  background: #FFFFFF !important;
-  border: 1.5px solid #CBD5E1 !important;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
-  border-radius: 18px !important;
-}
-[data-theme="light"] .feature:hover,
-[data-theme="light"] .role:hover {
-  border-color: #94A3B8 !important;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1) !important;
-  transform: translateY(-3px) !important;
-}
-[data-theme="light"] .feature-icon,
-[data-theme="light"] .role-icon {
-  background: #E0F2FE !important;
-  border: 1.5px solid #BAE6FD !important;
-  color: #0284C7 !important;
-}
-[data-theme="light"] .feature h3,
-[data-theme="light"] .role h3 {
-  color: #0F172A !important;
-  font-weight: 800 !important;
-}
-[data-theme="light"] .feature p,
-[data-theme="light"] .role p {
-  color: #475569 !important;
-  font-weight: 500 !important;
-}
-[data-theme="light"] .role ul {
-  color: #1E293B !important;
-  font-weight: 600 !important;
-}
-[data-theme="light"] .role li:before {
-  background: #0284C7 !important;
-}
-[data-theme="light"] .role-link {
-  color: #0284C7 !important;
-  font-weight: 800 !important;
-}
-[data-theme="light"] .simplebox {
-  background: #FFFFFF !important;
-  border: 1.5px solid #CBD5E1 !important;
-  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08) !important;
-  border-radius: 22px !important;
-}
-[data-theme="light"] .simplebox h2 {
-  color: #0F172A !important;
-  font-weight: 800 !important;
-}
-[data-theme="light"] .simplebox p {
-  color: #475569 !important;
-}
-[data-theme="light"] .footer {
-  border-top: 1.5px solid #CBD5E1 !important;
-  color: #475569 !important;
-  background: #FFFFFF !important;
-}
-[data-theme="light"] .footer b {
-  color: #0F172A !important;
-}
-[data-theme="light"] .theme-toggle {
-  background: #FFFFFF !important;
-  border: 1.5px solid #CBD5E1 !important;
-  color: #0F172A !important;
-}
-[data-theme="light"] .theme-toggle:hover {
-  background: #F1F5F9 !important;
-  border-color: #0284C7 !important;
-}
-
-
-/* FINAL SECTION */
-.simple{padding-top:30px}
-.simplebox{
-display:flex;align-items:center;justify-content:space-between;gap:30px;
-padding:35px 40px;border:1px solid #38bdf844;border-radius:22px;
-background:radial-gradient(ellipse at 10% 20%,#14b8a622,transparent 50%),
-radial-gradient(ellipse at 90% 80%,#a855f722,transparent 50%),#0b1b24;
-}
-.simplebox h2{font-size:clamp(25px,3vw,36px);margin:0 0 9px}
-.simplebox p{color:var(--muted);font-size:13px;margin:0;line-height:1.7}
-.footer{
-border-top:1px solid var(--line);padding:25px clamp(20px,5vw,76px);
-display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
-color:#79939c;font-size:11px;
-}
-.footer b{color:#d8edef}
-
-/* RESPONSIVE */
-@media(max-width:850px){
-.hero{grid-template-columns:1fr;text-align:center;padding-top:70px;gap:15px}
-.hero p{margin-left:auto;margin-right:auto}
-.hero-actions,.trust{justify-content:center}
-.visual{min-height:410px}
-.features{grid-template-columns:repeat(2,1fr)}
-.navlinks{gap:16px}.term{display:none}
-}
-@media(max-width:600px){
-.nav{height:68px;padding:0 18px}
-.navlinks{
-display:none;position:absolute;top:68px;left:0;right:0;
-padding:18px;background:#081820;border-bottom:1px solid var(--line);
-flex-direction:column;
-}
-.navlinks.open{display:flex}
-.menu{display:block}
-.navright .btn{padding:10px 13px;font-size:11px}
-.hero{padding:58px 20px 35px;min-height:auto}
-.hero h1{letter-spacing:-2.5px}
-.hero p{font-size:14px}
-.visual{min-height:350px}
-.dashboard{padding:16px}
-.orbit{width:330px}
-.section{padding:58px 20px}
-.features,.roles{grid-template-columns:1fr}
-.simplebox{padding:27px 22px;align-items:flex-start;flex-direction:column}
-.footer{flex-direction:column}
-}
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('acadhub-theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="landing.css?v=20261128.7">
 </head>
-
 <body>
-<div class="stars" aria-hidden="true"></div>
 
-<header class="nav">
-<a class="brand" href="#home">
-<span class="logo">A</span><span>AcadHub</span>
-</a>
-<nav class="navlinks" id="navLinks">
-<a href="#features">Features</a>
-<a href="#portals">Portals</a>
-<a href="#about">About</a>
-</nav>
-<div class="navright">
-<span class="term">â— &nbsp;ACADEMIC HUB Â· 2026</span>
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle Theme" title="Toggle Theme (T)"><i data-i="moon"></i><i data-i="sun"></i></button>
-<a class="btn" href="login.html" id="navActionBtn">Sign in â†’</a>
-<button class="menu" id="menuBtn" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
-</div>
-</header>
-
-<main id="home">
-
-<!-- HERO -->
-<section class="hero">
-<div>
-<div class="eyebrow"><span class="pulse"></span> Academic Management</div>
-
-<h1>Campus life,<br><span class="gradient">simplified.</span></h1>
-
-<p>
-Attendance, grades, and coursework together in one clean, unified workspace.
-</p>
-
-<div class="hero-actions">
-<a class="btn" href="login.html">Get started &rarr;</a>
-<a class="btn btn-outline" href="#features">Explore features &darr;</a>
-</div>
-</div>
-
-<!-- DASHBOARD GRAPHIC -->
-<div class="visual">
-<div class="dashboard">
-<div class="dash-top">
-<div class="dash-title">Academic Overview</div>
-<span class="live">&bull; Live</span>
+<!-- 01. LOOPIN / MOVLO FLOATING PILL NAVBAR (WITH EMBEDDED SCROLL PROGRESS) -->
+<div class="nav-float-wrap" id="navWrap">
+  <header class="nav-pill">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ahMark" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2DD4BF"/>
+              <stop offset="55%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#818CF8"/>
+            </linearGradient>
+          </defs>
+          <path d="M16 4L5.5 26H11L16 14.5L21 26H26.5L16 4Z" stroke="url(#ahMark)" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="16" cy="21" r="3.4" fill="url(#ahMark)"/>
+        </svg>
+      </span>
+      <span>AcadHub</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#hub">Product</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#portals">Portals</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle Theme" title="Toggle Theme">
+        <i data-i="moon"></i><i data-i="sun"></i>
+      </button>
+      <a class="cta-pill" href="login.html" id="navActionBtn">
+        <span>Get Started</span>
+        <span class="arrow-circle">&rarr;</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu"><i data-i="menu"></i></button>
+    </div>
+    <div class="nav-scroll-track" aria-hidden="true">
+      <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+  </header>
 </div>
 
-<div class="dash-grid">
-<div class="metric">
-<small>Attendance</small>
-<strong>86%</strong><em>On track</em>
-<div class="progress"><i style="width:86%"></i></div>
-</div>
-<div class="metric">
-<small>Current CGPA</small>
-<strong>8.9</strong><em>&nearr;</em>
-<div class="progress"><i style="width:89%"></i></div>
-</div>
-<div class="metric">
-<small>Enrolled courses</small>
-<strong>06</strong><em>Active</em>
-</div>
-<div class="metric">
-<small>Study resources</small>
-<strong>24</strong><em>Available</em>
-</div>
-</div>
-</div>
-</div>
+<main id="top">
+
+<!-- 02. LOOPIN / MOVLO HERO + LUMINOUS HORIZON + 3 INTERACTIVE CYCLING TABS + 3D PREVIEW -->
+<section class="hero-stage">
+  <div class="hero-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0.5" y1="0" x2="0.5" y2="1">
+          <stop offset="0%" stop-color="#070B0E"/>
+          <stop offset="55%" stop-color="#0A171E"/>
+          <stop offset="100%" stop-color="#0E252D"/>
+        </linearGradient>
+        <radialGradient id="aurora1" cx="50%" cy="66%" r="58%">
+          <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.46"/>
+          <stop offset="45%" stop-color="#0D9488" stop-opacity="0.24"/>
+          <stop offset="100%" stop-color="#070B0E" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="aurora2" cx="82%" cy="48%" r="44%">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="aurora3" cx="18%" cy="54%" r="42%">
+          <stop offset="0%" stop-color="#818CF8" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#sky)"/>
+      <rect width="1440" height="900" fill="url(#aurora1)"/>
+      <rect width="1440" height="900" fill="url(#aurora2)"/>
+      <rect width="1440" height="900" fill="url(#aurora3)"/>
+      <path d="M-40,760 Q360,570 740,680 T1480,610 L1480,920 L-40,920 Z" fill="#0A181F" opacity="0.88"/>
+      <path d="M-40,825 Q460,670 880,760 T1480,705 L1480,920 L-40,920 Z" fill="#070B0E" opacity="0.96"/>
+    </svg>
+  </div>
+  <div class="hero-fade-bottom" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <h1 class="hero-h1">Campus Life,<br><span>Simplified.</span></h1>
+    <p class="hero-sub">Attendance, trigger-verified grades, course materials, and institutional oversight unified in one calm academic workspace.</p>
+
+    <a class="cta-pill lg" href="login.html" id="heroActionBtn">
+      <span>Get Started</span>
+      <span class="arrow-circle">&rarr;</span>
+    </a>
+
+    <!-- 3 Interactive Auto-Cycling Movlo Hero Tabs -->
+    <div class="hero-cards">
+      <div class="h-card" role="button" tabindex="0">
+        <div class="h-card-head"><i data-i="trend"></i> 75% Compliance</div>
+        <p>Monitor subject attendance and assessment scores before exam eligibility drops.</p>
+        <div class="h-card-progress"><div class="h-card-bar"></div></div>
+      </div>
+      <div class="h-card active" role="button" tabindex="0">
+        <div class="h-card-head"><i data-i="users"></i> Unified Portals</div>
+        <p>Connect students, faculty, and administrators inside one role-scoped platform.</p>
+        <div class="h-card-progress"><div class="h-card-bar"></div></div>
+      </div>
+      <div class="h-card" role="button" tabindex="0">
+        <div class="h-card-head"><i data-i="upload"></i> 50MB File Vault</div>
+        <p>Publish lecture materials and submit assignments directly from your computer.</p>
+        <div class="h-card-progress"><div class="h-card-bar"></div></div>
+      </div>
+    </div>
+
+    <!-- Scroll-Unfolding Workspace Window -->
+    <div class="app-window-perspective">
+      <div class="app-window" id="heroAppWindow" aria-label="AcadHub Interactive Preview">
+        <aside class="app-side">
+          <div>
+            <div class="orb-avatar" aria-hidden="true"></div>
+            <h3 id="previewTitle">Student, Faculty &amp; Admin</h3>
+            <p id="previewDesc">One unified role-scoped ecosystem across every academic role and responsibility.</p>
+          </div>
+          <div class="app-side-list">
+            <button type="button" class="app-side-pill" style="background:transparent;cursor:pointer;text-align:left;"><span>Attendance &amp; Marks</span><span>75%</span></button>
+            <button type="button" class="app-side-pill on" style="cursor:pointer;text-align:left;"><span>Role Portals</span><span>3 Roles</span></button>
+            <button type="button" class="app-side-pill" style="background:transparent;cursor:pointer;text-align:left;"><span>Course File Vault</span><span>50 MB</span></button>
+          </div>
+        </aside>
+        <div class="app-canvas">
+          <div class="timeline-head">
+            <span>WK 01</span><span>WK 02</span><span>WK 03</span><span>WK 04</span><span>WK 05</span><span>WK 06</span>
+          </div>
+          <div class="timeline-tracks" id="previewTracks"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- 3 CORE PILLARS -->
-<section class="section" id="features">
-<div class="section-head">
-<h2>Core Capabilities</h2>
-</div>
-
-<div class="features">
-<article class="feature">
-<div class="feature-icon"><i data-i="award"></i></div>
-<h3>Academic Tracking</h3>
-<p>Monitor real-time course attendance, assessment marks, and cumulative CGPA progress.</p>
-</article>
-
-<article class="feature">
-<div class="feature-icon"><i data-i="book"></i></div>
-<h3>Course Hub</h3>
-<p>Access shared lecture notes, presentation slides, and submit assignments directly.</p>
-</article>
-
-<article class="feature">
-<div class="feature-icon"><i data-i="bell"></i></div>
-<h3>Campus Notices</h3>
-<p>Stay informed with official broadcast notices and departmental updates in real time.</p>
-</article>
-</div>
+<!-- 03. LOOPIN-STYLE CONTINUOUS TYPOGRAPHIC MARQUEE -->
+<section class="trust-strip">
+  <p>One campus workspace, from daily attendance to final transcript</p>
+  <div class="marquee-shell">
+    <div class="marquee-track">
+      <span>Attendance <i class="dot"></i></span>
+      <span>Grading <i class="dot"></i></span>
+      <span>Materials <i class="dot"></i></span>
+      <span>Submissions <i class="dot"></i></span>
+      <span>Transcripts <i class="dot"></i></span>
+      <span>Audit Logs <i class="dot"></i></span>
+      <span>Attendance <i class="dot"></i></span>
+      <span>Grading <i class="dot"></i></span>
+      <span>Materials <i class="dot"></i></span>
+      <span>Submissions <i class="dot"></i></span>
+      <span>Transcripts <i class="dot"></i></span>
+      <span>Audit Logs <i class="dot"></i></span>
+    </div>
+  </div>
 </section>
 
-<!-- THREE PORTALS -->
-<section class="section" id="portals">
-<div class="section-head">
-<h2>Portals</h2>
-</div>
+<!-- 04. STICKY STACKING FEATURE CARDS ("BUILT FOR MODERN CAMPUSES") -->
+<section class="stack-section" id="features">
+  <div class="stack-sticky-head">
+    <div class="sec-kicker"><i data-i="sparkle"></i> Features</div>
+    <h2 style="margin:0;font-size:clamp(32px,4.4vw,48px);font-weight:800;letter-spacing:-0.035em;">Built for Modern Campuses</h2>
+  </div>
 
-<div class="roles">
-<article class="role">
-<div class="role-icon"><i data-i="cap"></i></div>
-<h3>Student Portal</h3>
-<p>Check subject attendance, download lecture materials, view grades, and turn in coursework.</p>
-<a class="role-link" href="login.html">Sign in &rarr;</a>
-</article>
+  <div class="stack-cards-wrap">
+    <article class="stack-card">
+      <div class="split-visual">
+        <div class="mini-glass">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <span style="font-size:13px;font-weight:700;">Academic Overview</span>
+            <span class="chip-tag">On Track</span>
+          </div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:12px;color:var(--muted);">Assessment Avg</span>
+            <strong style="font-size:28px;font-weight:800;" data-count="79" data-suffix="%">79%</strong>
+          </div>
+          <div style="height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:14px;">
+            <div style="width:79%;height:100%;background:var(--grad);border-radius:99px;"></div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;">
+            <span>UCS310 Attendance</span><b style="color:var(--text);">75% Minimum</b>
+          </div>
+        </div>
+      </div>
+      <div class="split-body">
+        <div>
+          <div class="split-icon"><i data-i="award"></i></div>
+          <h3>Attendance &amp; Grade Tracking</h3>
+          <p>Students view live assessment percentages and course attendance donuts in one place, while faculty record daily sessions with instant SQL persistence.</p>
+        </div>
+        <div class="stat-strip">
+          <strong data-count="75" data-suffix="%">75%</strong>
+          <span>Threshold monitoring. SQL views flag students below 75% attendance early.</span>
+        </div>
+      </div>
+    </article>
 
-<article class="role">
-<div class="role-icon"><i data-i="users"></i></div>
-<h3>Faculty Portal</h3>
-<p>Record daily attendance, evaluate assignments, post study materials, and enter exam marks.</p>
-<a class="role-link" href="login.html">Sign in &rarr;</a>
-</article>
+    <article class="stack-card flip">
+      <div class="split-visual">
+        <div class="mini-glass">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;" class="mono">UCS310 · Study Material</div>
+          <div style="font-size:16px;font-weight:700;margin-bottom:16px;">Unit5_Indexing_Slides.pdf</div>
+          <div style="padding:12px;border-radius:11px;border:1px dashed var(--teal);background:rgba(20,184,166,0.08);font-size:12.5px;display:flex;justify-content:space-between;align-items:center;">
+            <span>Student Solution Attached</span>
+            <span class="chip-tag">50 MB Max</span>
+          </div>
+        </div>
+      </div>
+      <div class="split-body">
+        <div>
+          <div class="split-icon"><i data-i="book"></i></div>
+          <h3>Course Materials &amp; Submissions</h3>
+          <p>Faculty publish lecture notes, slides, and assignments scoped strictly to enrolled students, who upload solutions directly from their laptop.</p>
+        </div>
+        <div class="stat-strip">
+          <strong data-count="50" data-suffix=" MB">50 MB</strong>
+          <span>Direct file vault. Path-normalized storage with enrollment checks on download.</span>
+        </div>
+      </div>
+    </article>
 
-<article class="role">
-<div class="role-icon"><i data-i="shield"></i></div>
-<h3>Admin Portal</h3>
-<p>Manage campus user accounts, oversee course offerings, map faculty rosters, and review audit logs.</p>
-<a class="role-link" href="login.html">Sign in &rarr;</a>
-</article>
-</div>
+    <article class="stack-card">
+      <div class="split-visual">
+        <div class="mini-glass">
+          <div style="font-size:12px;color:var(--teal);font-weight:700;margin-bottom:12px;" class="mono">trg_sp_before_insert</div>
+          <div style="display:grid;gap:9px;">
+            <div style="padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);display:flex;justify-content:space-between;font-size:12.5px;">
+              <span>Marks Bound Check</span><b style="color:var(--aqua);">0..Total OK</b>
+            </div>
+            <div style="padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);display:flex;justify-content:space-between;font-size:12.5px;">
+              <span>Assigned Grade</span><b style="color:var(--aqua);">A+ · Pass</b>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="split-body">
+        <div>
+          <div class="split-icon"><i data-i="shield"></i></div>
+          <h3>Trigger-Verified Integrity</h3>
+          <p>MySQL triggers validate score limits, assign letter grades from O to F automatically, and append immutable entries into the institutional audit log.</p>
+        </div>
+        <div class="stat-strip">
+          <strong data-count="3" data-suffix="x">3x</strong>
+          <span>Faster coordination uniting Student, Faculty, and Admin governance flows.</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 05. SCROLL-SCRUBBED WORD REVEAL STATEMENT -->
+<section class="statement-sec" id="hub">
+  <div class="sec-kicker"><i data-i="home"></i> Your Hub</div>
+  <p class="statement-text" id="scrubStatement">
+    <span class="scrub-word"><strong>AcadHub</strong></span>
+    <span class="scrub-word">brings</span>
+    <span class="scrub-word">your</span>
+    <span class="scrub-word"><span class="inline-tag"><i data-i="cap"></i> students</span></span>
+    <span class="scrub-word"><span class="inline-tag"><i data-i="users"></i> faculty</span></span>
+    <span class="scrub-word">and</span>
+    <span class="scrub-word"><span class="inline-tag"><i data-i="book"></i> courses</span></span>
+    <span class="scrub-word">into</span>
+    <span class="scrub-word">one</span>
+    <span class="scrub-word">calm,</span>
+    <span class="scrub-word">structured</span>
+    <span class="scrub-word">space</span>
+    <span class="scrub-word">so</span>
+    <span class="scrub-word">your</span>
+    <span class="scrub-word">campus</span>
+    <span class="scrub-word">moves</span>
+    <span class="scrub-word">forward</span>
+    <span class="scrub-word">with</span>
+    <span class="scrub-word">clarity.</span>
+  </p>
+</section>
+
+<!-- 06. BENEFITS 2x2 AURORA BENTO GRID -->
+<section class="sec" id="benefits">
+  <div class="bento-backdrop">
+    <div class="sec-head" style="margin-bottom:40px;">
+      <div class="sec-kicker"><i data-i="check"></i> Benefits</div>
+      <h2>Why Choose AcadHub</h2>
+    </div>
+
+    <div class="bento-2x2">
+      <article class="bento-tile">
+        <div>
+          <h3>Role-Scoped Access</h3>
+          <p>Every REST endpoint and file download verifies session role and course enrollment before serving data.</p>
+        </div>
+        <div class="tile-art">
+          <span class="chip-tag">Student</span>
+          <span class="chip-tag">Faculty</span>
+          <span class="chip-tag">Admin</span>
+        </div>
+      </article>
+
+      <article class="bento-tile">
+        <div>
+          <h3>Trigger-Enforced Security</h3>
+          <p>MySQL triggers validate grade bounds and automatically record changes into immutable audit trails.</p>
+        </div>
+        <div class="tile-art">
+          <span class="mono" style="font-size:12px;">performance_log</span>
+          <span id="securityPulse" style="width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:0 0 24px rgba(20,184,166,0.45);"><i data-i="shield"></i></span>
+        </div>
+      </article>
+
+      <article class="bento-tile">
+        <div>
+          <h3>Resilient MySQL Connector</h3>
+          <p>Supports environment variable overrides and auto-detects local MySQL instances on ports 3306 and 3307.</p>
+        </div>
+        <div class="tile-art mono" style="font-size:12px;">
+          <span style="display:inline-flex;align-items:center;gap:8px;"><i class="pulse-dot"></i> DBConnection.java</span>
+          <span class="chip-tag">3306 / 3307</span>
+        </div>
+      </article>
+
+      <article class="bento-tile">
+        <div>
+          <h3>Dual-Engine Continuity</h3>
+          <p>Connects live to Spring Boot + MySQL or transparently runs standalone in browser storage when offline.</p>
+        </div>
+        <div class="tile-art">
+          <span class="chip-tag">Live Server</span>
+          <span class="chip-tag">Offline Fallback</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 07. CONCENTRIC ROTATING ORBIT PLATFORM HUB -->
+<section class="sec">
+  <div class="sec-head">
+    <div class="sec-kicker"><i data-i="activity"></i> Ecosystem</div>
+    <h2>All your workflows, one platform</h2>
+    <p>Keep attendance, assessments, files, and institutional oversight orbiting in sync.</p>
+  </div>
+
+  <div class="orbit-stage">
+    <div class="orbit-ring r1"></div>
+    <div class="orbit-ring r2"></div>
+    <div class="orbit-ring r3"></div>
+    <div class="orbit-core" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 4L5.5 26H11L16 14.5L21 26H26.5L16 4Z" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="16" cy="21" r="3.4" fill="#FFFFFF"/>
+      </svg>
+    </div>
+
+    <div class="orbit-rotor inner" id="orbitInner">
+      <div class="orbit-node" style="top:0%;left:50%;">Attendance</div>
+      <div class="orbit-node" style="top:100%;left:50%;">Grade Triggers</div>
+      <div class="orbit-node" style="top:50%;left:0%;">Materials</div>
+      <div class="orbit-node" style="top:50%;left:100%;">Submissions</div>
+    </div>
+
+    <div class="orbit-rotor outer" id="orbitOuter">
+      <div class="orbit-node" style="top:14%;left:14%;">At-Risk Guard</div>
+      <div class="orbit-node" style="top:14%;left:86%;">Transcripts</div>
+      <div class="orbit-node" style="top:86%;left:14%;">Timetables</div>
+      <div class="orbit-node" style="top:86%;left:86%;">Audit Logs</div>
+    </div>
+  </div>
+</section>
+
+<!-- 08. 3 PORTALS & INTERACTIVE HIGHLIGHT CAROUSEL -->
+<section class="sec" id="portals">
+  <div class="sec-head">
+    <div class="sec-kicker"><i data-i="users"></i> Portals &amp; Demo</div>
+    <h2>Three Tailored Workspaces</h2>
+    <p>Sign in with pre-seeded demo credentials to explore any perspective immediately.</p>
+  </div>
+
+  <div class="portals-grid">
+    <article class="portal-card">
+      <div>
+        <div class="portal-label">Learner</div>
+        <h3>Student Portal</h3>
+        <div class="portal-creds">kriti16 / kri16</div>
+        <ul class="portal-list">
+          <li>Marks &amp; 75% attendance donuts</li>
+          <li>Enrolled study material downloads</li>
+          <li>50MB assignment file uploads</li>
+          <li>Campus broadcast notices</li>
+        </ul>
+      </div>
+      <a class="cta-pill" href="login.html">
+        <span>Student Login</span>
+        <span class="arrow-circle">&rarr;</span>
+      </a>
+    </article>
+
+    <article class="portal-card featured">
+      <div>
+        <div class="portal-label">Instructor</div>
+        <h3>Faculty Portal</h3>
+        <div class="portal-creds">raj24 / raj24</div>
+        <ul class="portal-list">
+          <li>Daily course attendance recording</li>
+          <li>Trigger-graded marks entry</li>
+          <li>Drag-and-drop material hosting</li>
+          <li>Submission review &amp; feedback</li>
+        </ul>
+      </div>
+      <a class="cta-pill" href="login.html">
+        <span>Faculty Login</span>
+        <span class="arrow-circle">&rarr;</span>
+      </a>
+    </article>
+
+    <article class="portal-card">
+      <div>
+        <div class="portal-label">Governance</div>
+        <h3>Admin Portal</h3>
+        <div class="portal-creds">doaa30 / adm@123</div>
+        <ul class="portal-list">
+          <li>Course-faculty mapping matrix</li>
+          <li>At-risk student monitoring</li>
+          <li>User provisioning &amp; transcripts</li>
+          <li>Timetables, notices &amp; audit logs</li>
+        </ul>
+      </div>
+      <a class="cta-pill" href="login.html">
+        <span>Admin Login</span>
+        <span class="arrow-circle">&rarr;</span>
+      </a>
+    </article>
+  </div>
+
+  <div class="quote-carousel">
+    <div class="quote-slide" id="quoteSlide">
+      <p class="quote-text" id="quoteText">"MySQL triggers validate every mark entry between 0 and max marks and automatically assign grades from O down to F with full audit trails."</p>
+      <div class="quote-foot">
+        <div>
+          <div class="quote-stat" id="quoteStat">100%</div>
+          <div class="quote-sub" id="quoteSub">Database-enforced grade accuracy · trg_sp_before_insert</div>
+        </div>
+        <div class="carousel-ctrls">
+          <button class="car-btn" id="carPrev" type="button" aria-label="Previous highlight">&larr;</button>
+          <button class="car-btn" id="carNext" type="button" aria-label="Next highlight">&rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09. SMOOTH ACCORDION FAQ -->
+<section class="sec" id="faq">
+  <div class="sec-head">
+    <div class="sec-kicker"><i data-i="info"></i> FAQ</div>
+    <h2>Questions? We've Got Answers</h2>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item open">
+      <button class="faq-q" type="button">What does AcadHub actually do? <span>+</span></button>
+      <div class="faq-a-wrap"><div class="faq-a"><p>AcadHub unifies Student, Faculty, and Admin workflows inside a Java 17 + Spring Boot 3.5.6 and MySQL 8.0 platform covering attendance, trigger-verified marks, 50MB study materials, assignment submissions, transcripts, and audit logs.</p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">How does the 75% at-risk detection work? <span>+</span></button>
+      <div class="faq-a-wrap"><div class="faq-a"><p>The MySQL <code>at_risk_students</code> view continuously aggregates attendance percentages and average marks per course, flagging students below 75% attendance or below 40 average marks on the Admin dashboard.</p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">Can I test the UI without installing MySQL? <span>+</span></button>
+      <div class="faq-a-wrap"><div class="faq-a"><p>Yes. When opened directly or without a live backend, <code>app.js</code> automatically switches to Standalone Browser Mode using <code>localStorage</code> and pre-seeded academic records.</p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">How are uploaded materials and submissions protected? <span>+</span></button>
+      <div class="faq-a-wrap"><div class="faq-a"><p><code>FileStorageService</code> sanitizes filenames and normalizes disk paths under <code>uploads/</code>, while <code>FileController</code> verifies course enrollment or faculty assignment before streaming any file.</p></div></div>
+    </div>
+  </div>
 </section>
 
 <!-- FINAL CTA -->
-<section class="section simple" id="about">
-<div class="simplebox">
-<h2>Ready to get started?</h2>
-<a class="btn" href="login.html">Continue to Portal &rarr;</a>
-</div>
+<section class="wrap">
+  <div class="cta-banner">
+    <div class="sec-kicker" style="justify-content:center;"><i data-i="sparkle"></i> Ready to begin?</div>
+    <h2>Sign in and streamline your campus</h2>
+    <a class="cta-pill lg" href="login.html" id="bottomActionBtn">
+      <span>Continue to Portal</span>
+      <span class="arrow-circle">&rarr;</span>
+    </a>
+  </div>
 </section>
 
 </main>
 
 <footer class="footer">
-<span><b>AcadHub</b> &middot; Academic Management Platform</span>
-<span>&copy; 2026 AcadHub</span>
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 4L5.5 26H11L16 14.5L21 26H26.5L16 4Z" stroke="url(#ahMark)" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="16" cy="21" r="3.4" fill="url(#ahMark)"/>
+      </svg>
+    </span>
+    <span>AcadHub</span>
+  </div>
+  <div class="footer-links">
+    <a href="#features">Features</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#portals">Portals</a>
+    <a href="#faq">FAQ</a>
+    <a href="login.html">Login</a>
+  </div>
+  <span>&copy; 2026 AcadHub</span>
 </footer>
 
-<script src="ui.js?v=20261128.3"></script>
-<script>
-const menuBtn=document.getElementById('menuBtn');
-const navLinks=document.getElementById('navLinks');
-
-if (menuBtn && navLinks) {
-  menuBtn.addEventListener('click',()=>{
-    navLinks.classList.toggle('open');
-  });
-
-  navLinks.querySelectorAll('a').forEach(link=>{
-    link.addEventListener('click',()=>{
-      navLinks.classList.remove('open');
-    });
-  });
-}
-
-// Auth Guard: If already logged in, adapt CTAs to go directly to dashboard (Q9a)
-try {
-  const raw = sessionStorage.getItem('acadhub_user') || localStorage.getItem('acadhub_user');
-  if (raw) {
-    const u = JSON.parse(raw);
-    if (u && u.role) {
-      const r = String(u.role).toLowerCase();
-      const target = r.includes('admin') ? 'admin.html' : r.includes('faculty') ? 'faculty.html' : 'student.html';
-      const navBtn = document.getElementById('navActionBtn');
-      if (navBtn) { navBtn.textContent = 'Dashboard â†’'; navBtn.href = target; }
-      const heroBtn = document.querySelector('.hero-actions .btn');
-      if (heroBtn) { heroBtn.textContent = 'Go to Dashboard â†’'; heroBtn.href = target; }
-    }
-  }
-} catch (e) {}
-</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="ui.js?v=20261128.6"></script>
+<script src="landing.js?v=20261128.6"></script>
 </body>
 </html>
