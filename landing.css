@@ -49,18 +49,33 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: 96px; color-scheme: dark; }
+html { scroll-padding-top: 96px; color-scheme: dark; background: var(--bg); transition: background-color .28s ease; }
 [data-theme="light"] { color-scheme: light; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.55;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  transition: background-color .28s ease, color .28s ease;
+  transition: color .28s ease;
+}
+
+/* Full-Page Subtle Transparent Campus Photo Background */
+.campus-page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background: url('assets/tiet-campus-bg.jpg') center center / cover no-repeat;
+  opacity: 0.16;
+  filter: saturate(0.88) contrast(1.04);
+  pointer-events: none;
+}
+[data-theme="light"] .campus-page-bg {
+  opacity: 0.18;
+  filter: saturate(0.85) brightness(1.04);
 }
 
 a { color: inherit; text-decoration: none; }
@@ -298,13 +313,13 @@ button { font: inherit; }
   will-change: transform;
 }
 .hero-backdrop svg { width: 100%; height: 100%; display: block; object-fit: cover; }
-[data-theme="light"] .hero-backdrop { opacity: 0.22; }
+[data-theme="light"] .hero-backdrop { opacity: 0.18; }
 .hero-fade-bottom {
   position: absolute; left: 0; right: 0; bottom: 0; height: 220px; z-index: -1;
-  background: linear-gradient(to bottom, transparent, rgba(7, 11, 14, 0.85));
+  background: linear-gradient(to bottom, transparent, rgba(7, 11, 14, 0.72));
 }
 [data-theme="light"] .hero-fade-bottom {
-  background: linear-gradient(to bottom, transparent, rgba(243, 246, 250, 0.85));
+  background: linear-gradient(to bottom, transparent, rgba(243, 246, 250, 0.72));
 }
 .hero-inner { max-width: 1060px; margin: 0 auto; text-align: center; }
 
